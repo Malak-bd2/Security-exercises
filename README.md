@@ -1,14 +1,13 @@
-# Security and Cryptography Exercises
+# Security and Privacy Exercises
 
 ## About This Repository
 
-This repository contains practical exercises completed as part of the **Security and Cryptography** coursework.
+This repository contains practical exercises completed as part of the **Security and Cryptography** practical work.
 
 The objective is to understand fundamental cybersecurity concepts and apply cryptographic techniques using Python.
 
 The exercises focus on password security, file integrity, secure document exchange, encryption, digital signatures, and tampering detection.
 
-All implementations are developed for educational purposes using Python.
 
 ## Technologies Used
 
