@@ -1,4 +1,3 @@
-
 # Exercise 06: Secure Medical Document Exchange
 
 ## 1. Context and Problem Statement
@@ -31,16 +30,17 @@ The main objectives are:
 
 ## 3. Technologies and Cryptographic Algorithms
 
-| Technology/Algorithm     | Purpose                                          |
-| Python 3                 | Programming language                             |
-| Cryptography library     | Cryptographic operations                         |
-| RSA                      | Asymmetric cryptography and key management       |
-| AES-256-GCM              | Document encryption and authenticated encryption |
-| RSA-OAEP                 | Secure encryption of the AES key                 |
-| RSA-PSS                  | Digital signature generation and verification    |
-| SHA-256                  | Cryptographic hash function                      |
-| JSON                     | Storage of the encrypted package                 |
-| Base64                   | Encoding binary data for JSON storage            |
+The following technologies and algorithms were used in this project:
+
+- **Python 3:** Main programming language.
+- **Cryptography library:** Used to perform cryptographic operations.
+- **RSA:** Asymmetric cryptographic algorithm used for key management.
+- **AES-256-GCM:** Used to encrypt the medical document and protect its integrity.
+- **RSA-OAEP:** Used to securely encrypt the AES key.
+- **RSA-PSS:** Used to generate and verify digital signatures.
+- **SHA-256:** Cryptographic hash function used in encryption and digital signatures.
+- **JSON:** Used to store the encrypted package.
+- **Base64:** Used to encode binary data for JSON storage.
 
 ## 4. Implementation and Workflow
 
@@ -49,6 +49,7 @@ The application implements the following workflow:
 ### Step 1: RSA Key Generation
 
 Two RSA key pairs are generated:
+
 - Dr. Alice has a private key and a public key.
 - Dr. Bob has a private key and a public key.
 
@@ -63,6 +64,7 @@ No real patient information is used.
 ### Step 3: Digital Signature
 
 Dr. Alice signs the original medical document using:
+
 - Her RSA private key.
 - RSA-PSS padding.
 - SHA-256.
@@ -76,6 +78,7 @@ The application generates a fresh random 256-bit AES key.
 The original document is encrypted using AES-256-GCM with a fresh 96-bit nonce.
 
 Then, the AES key is encrypted using:
+
 - Dr. Bob's RSA public key.
 - RSA-OAEP padding.
 - SHA-256 and MGF1-SHA-256.
@@ -85,6 +88,7 @@ Then, the AES key is encrypted using:
 The application stores the encrypted information in `medical_package.json`.
 
 The package contains:
+
 - Encrypted document (ciphertext).
 - AES-GCM nonce.
 - Authentication tag.
@@ -98,6 +102,7 @@ The AES key is not stored or transmitted in plaintext.
 ### Step 6: Reception and Decryption
 
 On the recipient side, Dr. Bob:
+
 1. Loads the secure package.
 2. Uses his private RSA key to recover the AES key.
 3. Uses the recovered AES key to decrypt the medical document with AES-GCM.
@@ -129,6 +134,7 @@ Hybrid encryption is used because RSA is an asymmetric encryption algorithm that
 AES is a symmetric encryption algorithm that is much faster and suitable for encrypting large documents.
 
 Therefore, hybrid encryption combines both algorithms:
+
 - AES-256-GCM encrypts the medical document.
 - RSA-OAEP encrypts the AES key using Dr. Bob's public key.
 
@@ -174,6 +180,7 @@ If an attacker replaces Alice's public key with their own public key, Bob may in
 This is known as a public-key substitution attack.
 
 The application can prevent this attack by securely authenticating and distributing public keys. Possible methods include:
+
 - Using digital certificates issued by trusted Certificate Authorities (CAs).
 - Verifying public-key fingerprints through a trusted communication channel.
 - Using a secure public-key directory with appropriate access controls.
@@ -196,19 +203,18 @@ Therefore, this implementation is an educational prototype and must not be used 
 
 ## 6. Testing and Results
 
-The application was executed successfully, and the following results were obtained:
+The application was executed successfully, and the following tests were performed:
 
-| Test                               | Expected result   | Actual result |
-| RSA key generation                 | Successful        | Successful    |
-| Document loading                   | Successful        | Successful    |
-| Digital signature creation         | Successful        | Successful    |
-| AES-256-GCM encryption             | Successful        | Successful    |
-| RSA-OAEP key encryption            | Successful        | Successful    |
-| AES key recovery                   | Successful        | Successful    |
-| Document decryption                | Successful        | Successful    |
-| Signature verification             | VALID             | VALID         |
-| Encrypted payload modification     | Detected          | Detected      |
-| Recovered document modification    | Invalid signature | Detected      |
+- **RSA key generation:** Successful generation of Alice's and Bob's key pairs.
+- **Document loading:** The original medical document was loaded successfully.
+- **Digital signature creation:** Alice successfully signed the original document.
+- **AES-256-GCM encryption:** The medical document was encrypted successfully.
+- **RSA-OAEP key encryption:** The AES key was encrypted using Bob's public key.
+- **AES key recovery:** Bob successfully recovered the AES key using his private key.
+- **Document decryption:** The original document was decrypted successfully.
+- **Signature verification:** The signature was verified successfully and returned `VALID`.
+- **Encrypted payload tampering:** AES-GCM detected the modification and authenticated decryption failed.
+- **Recovered document tampering:** Digital signature verification returned `INVALID`, detecting the modification.
 
 ### Execution Output
 
@@ -277,7 +283,6 @@ py secure_exchange.py
 ```
 
 Follow the prompts to create passwords for Alice's and Bob's private keys.
-
 
 ## 8. Conclusion
 
