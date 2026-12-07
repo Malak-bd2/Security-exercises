@@ -1,0 +1,13 @@
+SYNTHETIC MEDICAL REPORT
+
+Patient ID: TEST-001
+Patient Name: Malak  
+
+Examination: General medical examination
+Blood Pressure: 120/80 mmHg
+Temperature: 36.8 C
+Heart Rate: 72 bpm
+
+Conclusion:
+The patient is in stable condition.
+This document is created for educational purposes only.
